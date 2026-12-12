@@ -178,7 +178,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('raks', RakController::class)->only(['index', 'create', 'store']);
 
     // hanya admin
-    Route::middleware('role:admin')->group(function () {
+    Route::middleware('admin')->group(function () {
         Route::resource('raks', RakController::class)->only(['edit', 'update', 'destroy']);
 
         // Route::resource('suppliers', SupplierController::class);
@@ -191,3 +191,5 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('suppliers', SupplierController::class);
 });
 
+
+Route::get('/api/barang', function () { return \App\Models\barang::all(); });

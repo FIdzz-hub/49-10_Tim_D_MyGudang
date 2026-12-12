@@ -14,8 +14,8 @@ class DashboardController extends Controller
             ? DB::table('barang')->count()
             : 0;
 
-        $totalVendor = Schema::hasTable('data_vendor')
-            ? DB::table('data_vendor')->count()
+        $totalVendor = Schema::hasTable('suppliers')
+            ? DB::table('suppliers')->count()
             : 0;
 
         $totalRak = Schema::hasTable('raks')
